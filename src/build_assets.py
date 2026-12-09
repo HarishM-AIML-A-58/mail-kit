@@ -135,6 +135,12 @@ def shield(t):
                f'<rect x="10" y="{y:.1f}" width="44" height="3" fill="{GREEN}" opacity="{(1-seg(t,.55,.7))*.6:.2f}" clip-path="url(#c)"/>'
                f'<path d="M24 31l6 6 11-12" fill="none" stroke="{GREEN}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="{L}" stroke-dashoffset="{off:.2f}"/>')
 
+def shield_alert(t):
+    s = back(seg(t, 0, .45)); bang = seg(t, .45, .7); dot = back(seg(t, .65, .9))
+    return svg(64, 64, WHITE, f'<g transform="translate(32 30) scale({s:.3f}) translate(-32 -30)"><path d="M32 8l18 7v13c0 11-8 20-18 25-10-5-18-14-18-25V15z" fill="{ROSE}" stroke="#1F1F1F" stroke-width="2" stroke-linejoin="round"/></g>'
+               f'<line x1="32" y1="20" x2="32" y2="{20+12*ease(bang):.1f}" stroke="{RED}" stroke-width="4" stroke-linecap="round" opacity="{1 if bang>0 else 0}"/>'
+               f'<g transform="translate(32 40) scale({dot:.3f})"><circle r="2.6" fill="{RED}"/></g>')
+
 def truck(t):
     x = 8 + 74 * ease(seg(t, 0, .85))
     dots = "".join(f'<circle cx="{cx}" cy="38" r="5" fill="{AMBER if cx <= x+16 else TRACK}"/>' for cx in (16, 56, 96, 120))
@@ -148,7 +154,7 @@ GIFS = {
  "check": (check_draw, (48, 48), 36), "ring": (ring, (120, 120), 40), "bell": (bell, (64, 64), 44),
  "all-clear": (all_clear, (96, 96), 44), "calendar": (calendar_pop, (64, 64), 36), "sparkle": (sparkle, (64, 64), 44),
  "briefcase": (briefcase, (64, 64), 40), "sparkline": (sparkline, (160, 64), 44), "shield": (shield, (64, 64), 44),
- "truck": (truck, (128, 48), 44),
+ "truck": (truck, (128, 48), 44), "shield-alert": (shield_alert, (64, 64), 40),
 }
 
 if __name__ == "__main__":
