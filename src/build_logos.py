@@ -40,7 +40,39 @@ def tendworks(t):
     centres = [(15, 43), (32, 33), (49, 39), (49, 12)]
     return "".join(part(p, k, 4, t, *centres[k]) for k, p in enumerate(parts))
 
-MARKS = {"tendworks": tendworks, "digest": digest, "jobs": jobs, "briefing": briefing}
+def money(t):
+    parts = [f'<rect x="8" y="42" width="34" height="12" rx="6" fill="{B}"/>',
+             f'<rect x="8" y="27" width="34" height="12" rx="6" fill="{G}"/>',
+             f'<rect x="8" y="12" width="34" height="12" rx="6" fill="{Y}"/>',
+             f'<circle cx="48" cy="44" r="11" fill="{R}"/><path d="M48 50v-12m-5 5l5-5 5 5" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>']
+    centres = [(25, 48), (25, 33), (25, 18), (48, 44)]
+    return "".join(part(p, k, 4, t, *centres[k]) for k, p in enumerate(parts))
+
+def security(t):
+    parts = [f'<path d="M32 5L9 13v17c0 14 10 24 23 29z" fill="{B}"/>',
+             f'<path d="M32 5l23 8v17c0 14-10 24-23 29z" fill="{G}"/>',
+             f'<circle cx="32" cy="28" r="8" fill="{Y}"/>',
+             f'<rect x="29" y="31" width="6" height="13" rx="3" fill="{R}"/>']
+    centres = [(20, 32), (44, 32), (32, 28), (32, 38)]
+    return "".join(part(p, k, 4, t, *centres[k]) for k, p in enumerate(parts))
+
+def week(t):
+    parts = [f'<rect x="7" y="12" width="50" height="45" rx="9" fill="{B}"/>',
+             f'<path d="M7 21a9 9 0 0 1 9-9h32a9 9 0 0 1 9 9v5H7z" fill="{R}"/>',
+             f'<rect x="15" y="33" width="14" height="14" rx="4" fill="{Y}"/>',
+             f'<rect x="35" y="33" width="14" height="14" rx="4" fill="{G}"/>']
+    centres = [(32, 35), (32, 19), (22, 40), (42, 40)]
+    return "".join(part(p, k, 4, t, *centres[k]) for k, p in enumerate(parts))
+
+def cloud(t):
+    parts = [f'<circle cx="22" cy="36" r="12" fill="{B}"/>',
+             f'<circle cx="36" cy="27" r="15" fill="{R}"/>',
+             f'<circle cx="47" cy="39" r="10" fill="{Y}"/>',
+             f'<rect x="10" y="38" width="47" height="14" rx="7" fill="{G}"/>']
+    centres = [(22, 36), (36, 27), (47, 39), (33, 45)]
+    return "".join(part(p, k, 4, t, *centres[k]) for k, p in enumerate(parts))
+
+MARKS = {"money": money, "security": security, "week": week, "cloud": cloud, "tendworks": tendworks, "digest": digest, "jobs": jobs, "briefing": briefing}
 svg = lambda body: f'<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64"><rect width="64" height="64" fill="#FFFFFF"/>{body}</svg>'
 
 for name, fn in MARKS.items():
