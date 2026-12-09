@@ -91,7 +91,7 @@ def ring(t):
 
 def bell(t):
     ang = 16 * math.sin(t * math.pi * 6) * (1 - ease(t)); b = back(seg(t, .55, .9))
-    return svg(64, 64, PANEL, f'<g transform="rotate({ang:.2f} 32 14)"><path d="M18 42v-12a14 14 0 0 1 28 0v12l4 4H14z" fill="{WHITE}" stroke="#1F1F1F" stroke-width="2" stroke-linejoin="round"/>'
+    return svg(64, 64, WHITE, f'<g transform="rotate({ang:.2f} 32 14)"><path d="M18 42v-12a14 14 0 0 1 28 0v12l4 4H14z" fill="{WHITE}" stroke="#1F1F1F" stroke-width="2" stroke-linejoin="round"/>'
                f'<path d="M27 50a5 5 0 0 0 10 0" fill="none" stroke="#1F1F1F" stroke-width="2" stroke-linecap="round"/></g>'
                f'<g transform="translate(46 16) scale({b:.3f})"><circle r="7" fill="{RED}"/></g>')
 
@@ -99,7 +99,7 @@ def all_clear(t):
     s = back(seg(t, 0, .4)); rays = ease(seg(t, .3, 1)); L = 26; off = L * (1 - ease(seg(t, .35, .75)))
     ray = "".join(f'<line x1="{48+30*math.cos(a):.1f}" y1="{48+30*math.sin(a):.1f}" x2="{48+(30+8*rays)*math.cos(a):.1f}" y2="{48+(30+8*rays)*math.sin(a):.1f}" stroke="{GREEN}" stroke-width="3" stroke-linecap="round" opacity="{rays:.2f}"/>'
                   for a in [k * math.pi / 4 for k in range(8)])
-    return svg(96, 96, PANEL, ray + f'<g transform="translate(48 48) scale({s:.3f})"><circle r="22" fill="{WHITE}" stroke="#1F1F1F" stroke-width="2"/></g>'
+    return svg(96, 96, WHITE, ray + f'<g transform="translate(48 48) scale({s:.3f})"><circle r="22" fill="{WHITE}" stroke="#1F1F1F" stroke-width="2"/></g>'
                f'<path d="M37 49l7 7 14-15" fill="none" stroke="{GREEN}" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="{L}" stroke-dashoffset="{off:.2f}"/>')
 
 def calendar_pop(t):
@@ -111,12 +111,12 @@ def calendar_pop(t):
 def sparkle(t):
     s = back(seg(t, 0, .5)); rot = 45 * (1 - ease(seg(t, 0, .6))); tw = 0.5 + 0.5 * math.sin(t * math.pi * 4)
     star = lambda cx, cy, r: f'M{cx} {cy-r}L{cx+r*.28:.2f} {cy-r*.28:.2f}L{cx+r} {cy}L{cx+r*.28:.2f} {cy+r*.28:.2f}L{cx} {cy+r}L{cx-r*.28:.2f} {cy+r*.28:.2f}L{cx-r} {cy}L{cx-r*.28:.2f} {cy-r*.28:.2f}Z'
-    return svg(64, 64, PANEL, f'<g transform="translate(28 34) rotate({rot:.1f}) scale({s:.3f}) translate(-28 -34)"><path d="{star(28,34,18)}" fill="{WHITE}" stroke="#1F1F1F" stroke-width="2" stroke-linejoin="round"/></g>'
+    return svg(64, 64, WHITE, f'<g transform="translate(28 34) rotate({rot:.1f}) scale({s:.3f}) translate(-28 -34)"><path d="{star(28,34,18)}" fill="{WHITE}" stroke="#1F1F1F" stroke-width="2" stroke-linejoin="round"/></g>'
                f'<path d="{star(48,16,7)}" fill="{BLUE}" opacity="{tw*seg(t,.3,.5):.2f}"/>')
 
 def briefcase(t):
     y = -30 * (1 - back(seg(t, 0, .55))); tw = seg(t, .55, .8)
-    return svg(64, 64, PANEL, f'<g transform="translate(0 {y:.2f})"><rect x="12" y="22" width="40" height="28" rx="5" fill="{WHITE}" stroke="#1F1F1F" stroke-width="2"/>'
+    return svg(64, 64, WHITE, f'<g transform="translate(0 {y:.2f})"><rect x="12" y="22" width="40" height="28" rx="5" fill="{WHITE}" stroke="#1F1F1F" stroke-width="2"/>'
                f'<path d="M25 22v-5h14v5M12 34h40" fill="none" stroke="#1F1F1F" stroke-width="2"/></g>'
                f'<g transform="translate(50 14) scale({back(tw):.3f})"><circle r="6" fill="{BLUE}"/><path d="M-2.5 0l1.8 1.8 3.2-3.6" fill="none" stroke="{WHITE}" stroke-width="1.6" stroke-linecap="round"/></g>')
 
