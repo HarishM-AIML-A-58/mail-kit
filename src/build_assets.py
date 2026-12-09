@@ -141,6 +141,98 @@ def shield_alert(t):
                f'<line x1="32" y1="20" x2="32" y2="{20+12*ease(bang):.1f}" stroke="{RED}" stroke-width="4" stroke-linecap="round" opacity="{1 if bang>0 else 0}"/>'
                f'<g transform="translate(32 40) scale({dot:.3f})"><circle r="2.6" fill="{RED}"/></g>')
 
+INK = "#1F1F1F"
+def coins(t):
+    out = ""
+    for i in range(4):
+        d = seg(t, i*0.15, i*0.15+0.4); y = 50 - i*8 - 30*(1-back(d)) if d > 0 else -20
+        out += f'<ellipse cx="32" cy="{y:.1f}" rx="16" ry="5" fill="{MINT}" stroke="{INK}" stroke-width="2" opacity="{1 if d>0 else 0}"/>'
+    return svg(64, 64, WHITE, out)
+
+def box_open(t):
+    a = 60 * ease(seg(t, .3, .7)); up = 14 * back(seg(t, .55, .95))
+    return svg(64, 64, WHITE, f'<g transform="translate(0 {-up:.1f})"><circle cx="32" cy="30" r="5" fill="{AMBER}" opacity="{seg(t,.55,.7):.2f}"/></g>'
+        f'<rect x="14" y="30" width="36" height="24" rx="3" fill="{WHITE}" stroke="{INK}" stroke-width="2"/>'
+        f'<g transform="rotate({-a:.1f} 14 30)"><path d="M14 30h18l-4-8H10z" fill="#FFE7A8" stroke="{INK}" stroke-width="2" stroke-linejoin="round"/></g>'
+        f'<g transform="rotate({a:.1f} 50 30)"><path d="M50 30H32l4-8h18z" fill="#FFE7A8" stroke="{INK}" stroke-width="2" stroke-linejoin="round"/></g>')
+
+def cap(t):
+    y = -30 * (1 - back(seg(t, 0, .5))); sw = 10 * math.sin(seg(t, .5, 1) * math.pi * 3) * (1 - seg(t, .5, 1))
+    return svg(64, 64, WHITE, f'<g transform="translate(0 {y:.1f})"><path d="M8 26l24-12 24 12-24 12z" fill="{BLUE}" stroke="{INK}" stroke-width="2" stroke-linejoin="round"/>'
+        f'<path d="M18 31v9c0 3 6 6 14 6s14-3 14-6v-9" fill="{WHITE}" stroke="{INK}" stroke-width="2"/>'
+        f'<g transform="rotate({sw:.1f} 52 28)"><path d="M52 28v14" stroke="{INK}" stroke-width="2"/><circle cx="52" cy="44" r="3" fill="#FBBC04" stroke="{INK}" stroke-width="1.5"/></g></g>')
+
+def cloud_sync(t):
+    rot = 360 * ease(seg(t, .2, .9))
+    return svg(64, 64, WHITE, f'<path d="M18 46h28a10 10 0 0 0 1-20 14 14 0 0 0-27-2 11 11 0 0 0-2 22z" fill="{BLUE}" stroke="{INK}" stroke-width="2" stroke-linejoin="round"/>'
+        f'<g transform="rotate({rot:.1f} 32 34)"><path d="M26 34a6 6 0 0 1 10-4.5M38 34a6 6 0 0 1-10 4.5" fill="none" stroke="{WHITE}" stroke-width="2.6" stroke-linecap="round"/>'
+        f'<path d="M36 26v4h-4M28 42v-4h4" fill="none" stroke="{WHITE}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></g>')
+
+def doc_write(t):
+    lines = ""
+    for i, w in enumerate([22, 18, 22, 12]):
+        d = ease(seg(t, .1 + i*.18, .3 + i*.18))
+        lines += f'<line x1="20" y1="{24+i*7}" x2="{20+w*d:.1f}" y2="{24+i*7}" stroke="{BLUE if i==0 else "#A8C7FA"}" stroke-width="3" stroke-linecap="round"/>'
+    return svg(64, 64, WHITE, f'<path d="M14 8h26l10 10v38H14z" fill="{WHITE}" stroke="{INK}" stroke-width="2" stroke-linejoin="round"/><path d="M40 8v10h10" fill="none" stroke="{INK}" stroke-width="2"/>' + lines)
+
+def envelope(t):
+    flap = 1 - 2 * ease(seg(t, .2, .55)); up = 16 * back(seg(t, .5, .9))
+    return svg(64, 64, WHITE, f'<g transform="translate(0 {-up:.1f})"><rect x="18" y="24" width="28" height="20" rx="2" fill="{WHITE}" stroke="{INK}" stroke-width="1.6" opacity="{seg(t,.45,.55):.2f}"/>'
+        f'<line x1="23" y1="31" x2="41" y2="31" stroke="{BLUE}" stroke-width="2.4" stroke-linecap="round" opacity="{seg(t,.45,.55):.2f}"/></g>'
+        f'<rect x="10" y="26" width="44" height="28" rx="4" fill="{BLUE}" stroke="{INK}" stroke-width="2"/>'
+        f'<path d="M10 26l22 {14*flap:.1f} 22 {-14*flap*0:.1f}" fill="none"/><path d="M10 26 L32 {26+14*flap:.1f} L54 26" fill="#A8C7FA" stroke="{INK}" stroke-width="2" stroke-linejoin="round"/>')
+
+def hourglass(t):
+    r = 180 * ease(seg(t, 0, .25)); sand = seg(t, .25, 1)
+    top = 12 * (1 - sand); bot = 12 * sand
+    return svg(64, 64, WHITE, f'<g transform="rotate({r:.1f} 32 32)"><path d="M20 10h24M20 54h24" stroke="{INK}" stroke-width="2.4" stroke-linecap="round"/>'
+        f'<path d="M22 10c0 12 10 14 10 22s-10 10-10 22h20c0-12-10-14-10-22s10-10 10-22z" fill="{WHITE}" stroke="{INK}" stroke-width="2" stroke-linejoin="round"/></g>'
+        f'<path d="M{32-top*0.8:.1f} {22-top*0.2:.1f}h{top*1.6:.1f}l{-top*0.8:.1f} {top*0.8:.1f}z" fill="{RED}" opacity="{1 if r>=179 else 0}"/>'
+        f'<path d="M{32-bot*0.9:.1f} 52h{bot*1.8:.1f}l{-bot*0.9:.1f} {-bot:.1f}z" fill="{RED}" opacity="{1 if r>=179 else 0}"/>'
+        f'<line x1="32" y1="30" x2="32" y2="50" stroke="{RED}" stroke-width="1.6" opacity="{(1 if 0<sand<1 else 0)}"/>')
+
+def bars(t):
+    out = ""
+    for i, h in enumerate([14, 24, 18, 34]):
+        d = back(seg(t, i*.12, i*.12+.45)); hh = h * d
+        out += f'<rect x="{12+i*11}" y="{52-hh:.1f}" width="8" height="{hh:.1f}" rx="2" fill="{GREEN if i==3 else MINT}" stroke="{INK}" stroke-width="1.6"/>'
+    return svg(64, 64, WHITE, f'<line x1="8" y1="53" x2="56" y2="53" stroke="{INK}" stroke-width="2" stroke-linecap="round"/>' + out)
+
+def magnifier(t):
+    x = 22 + 16 * math.sin(seg(t, 0, .8) * math.pi * 2) * (1 - seg(t, .6, .9)); hit = back(seg(t, .75, 1))
+    return svg(64, 64, WHITE, f'<line x1="12" y1="20" x2="52" y2="20" stroke="#E1E3E1" stroke-width="3" stroke-linecap="round"/><line x1="12" y1="30" x2="44" y2="30" stroke="#E1E3E1" stroke-width="3" stroke-linecap="round"/>'
+        f'<line x1="12" y1="40" x2="48" y2="40" stroke="#E1E3E1" stroke-width="3" stroke-linecap="round"/>'
+        f'<line x1="18" y1="30" x2="{18+18*hit:.1f}" y2="30" stroke="#FBBC04" stroke-width="5" stroke-linecap="round" opacity=".7"/>'
+        f'<g transform="translate({x:.1f} 0)"><circle cx="10" cy="28" r="10" fill="{BLUE}" fill-opacity=".25" stroke="{INK}" stroke-width="2.4"/><path d="M17 35l8 8" stroke="{INK}" stroke-width="3.4" stroke-linecap="round"/></g>')
+
+def megaphone(t):
+    w = seg(t, .3, 1)
+    waves = "".join(f'<path d="M{46+i*6} {26-i*3}q{4+i} {6+i*3} 0 {12+i*6}" fill="none" stroke="{BLUE}" stroke-width="2.4" stroke-linecap="round" opacity="{max(0, 1 - abs(((w*3 - i) % 3) - 0.5)):.2f}"/>' for i in range(3))
+    k = 4 * math.sin(t * math.pi * 6) * (1 - t)
+    return svg(64, 64, WHITE, f'<g transform="rotate({k:.1f} 24 32)"><path d="M12 26h8l20-10v32L20 38h-8z" fill="#FFE7A8" stroke="{INK}" stroke-width="2" stroke-linejoin="round"/><path d="M18 38l3 10h6l-2-10" fill="{WHITE}" stroke="{INK}" stroke-width="2" stroke-linejoin="round"/></g>' + waves)
+
+def heart(t):
+    b = 1 + 0.18 * math.sin(seg(t, .2, 1) * math.pi * 4) * (1 - seg(t, .6, 1)); s0 = back(seg(t, 0, .3)) * b
+    return svg(64, 64, WHITE, f'<g transform="translate(32 34) scale({s0:.3f}) translate(-32 -34)"><path d="M32 52s-18-11-18-25a10 10 0 0 1 18-6 10 10 0 0 1 18 6c0 14-18 25-18 25z" fill="{ROSE}" stroke="{INK}" stroke-width="2" stroke-linejoin="round"/></g>')
+
+def lock(t):
+    up = 8 * (1 - ease(seg(t, .3, .6))); L = 20; off = L * (1 - ease(seg(t, .6, .95)))
+    return svg(64, 64, WHITE, f'<path d="M22 30v-{8+up:.1f}a10 10 0 0 1 20 0v{8+up:.1f}" fill="none" stroke="{INK}" stroke-width="3" stroke-linecap="round" transform="translate(0 {-up:.1f})"/>'
+        f'<rect x="16" y="28" width="32" height="26" rx="5" fill="{MINT}" stroke="{INK}" stroke-width="2"/>'
+        f'<path d="M25 41l5 5 9-10" fill="none" stroke="{GREEN}" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="{L}" stroke-dashoffset="{off:.1f}"/>')
+
+def rocket(t):
+    y = 18 * (1 - back(seg(t, 0, .6))); fl = 4 + 3 * math.sin(t * math.pi * 10)
+    return svg(64, 64, WHITE, f'<g transform="translate(0 {y:.1f})"><path d="M32 52l-4 {fl:.1f}h8z" fill="#FBBC04" opacity="{seg(t,.1,.2):.2f}"/>'
+        f'<path d="M32 8c8 6 10 16 8 30H24c-2-14 0-24 8-30z" fill="{WHITE}" stroke="{INK}" stroke-width="2" stroke-linejoin="round"/>'
+        f'<circle cx="32" cy="24" r="4" fill="{BLUE}" stroke="{INK}" stroke-width="1.6"/><path d="M24 34l-6 8v6l7-4M40 34l6 8v6l-7-4" fill="{ROSE}" stroke="{INK}" stroke-width="2" stroke-linejoin="round"/></g>')
+
+def ticket(t):
+    sl = 40 * (1 - back(seg(t, 0, .5))); stamp = back(seg(t, .55, .85))
+    return svg(64, 64, WHITE, f'<g transform="translate({sl:.1f} 0) rotate(-8 32 32)"><path d="M10 22h44v7a4 4 0 0 0 0 8v7H10v-7a4 4 0 0 0 0-8z" fill="#FFE7A8" stroke="{INK}" stroke-width="2" stroke-linejoin="round"/>'
+        f'<path d="M40 22v22" stroke="{INK}" stroke-width="1.6" stroke-dasharray="3 3"/>'
+        f'<g transform="translate(25 33) scale({stamp:.3f})"><circle r="7" fill="none" stroke="{RED}" stroke-width="2.2"/><path d="M-3 0l2 2 4-4" fill="none" stroke="{RED}" stroke-width="2" stroke-linecap="round"/></g></g>')
+
 def truck(t):
     x = 8 + 74 * ease(seg(t, 0, .85))
     dots = "".join(f'<circle cx="{cx}" cy="38" r="5" fill="{AMBER if cx <= x+16 else TRACK}"/>' for cx in (16, 56, 96, 120))
@@ -155,6 +247,10 @@ GIFS = {
  "all-clear": (all_clear, (96, 96), 44), "calendar": (calendar_pop, (64, 64), 36), "sparkle": (sparkle, (64, 64), 44),
  "briefcase": (briefcase, (64, 64), 40), "sparkline": (sparkline, (160, 64), 44), "shield": (shield, (64, 64), 44),
  "truck": (truck, (128, 48), 44), "shield-alert": (shield_alert, (64, 64), 40),
+ "coins": (coins, (64, 64), 40), "box-open": (box_open, (64, 64), 40), "cap": (cap, (64, 64), 44), "cloud-sync": (cloud_sync, (64, 64), 40),
+ "doc-write": (doc_write, (64, 64), 44), "envelope": (envelope, (64, 64), 40), "hourglass": (hourglass, (64, 64), 48), "bars": (bars, (64, 64), 40),
+ "magnifier": (magnifier, (64, 64), 48), "megaphone": (megaphone, (64, 64), 44), "heart": (heart, (64, 64), 44), "lock": (lock, (64, 64), 40),
+ "rocket": (rocket, (64, 64), 40), "ticket": (ticket, (64, 64), 40),
 }
 
 if __name__ == "__main__":
