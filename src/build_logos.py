@@ -32,7 +32,15 @@ def briefing(t):
     parts = [petal(0, B), petal(90, R), petal(180, Y), petal(270, G)]
     return "".join(part(p, k, 4, t) for k, p in enumerate(parts)) + f'<circle cx="32" cy="32" r="{3*seg(t,.6,.8):.2f}" fill="#fff"/>'
 
-MARKS = {"digest": digest, "jobs": jobs, "briefing": briefing}
+def tendworks(t):
+    parts = [f'<rect x="8" y="30" width="14" height="26" rx="4" fill="{G}"/>',
+             f'<rect x="25" y="10" width="14" height="46" rx="4" fill="{B}"/>',
+             f'<rect x="42" y="22" width="14" height="34" rx="4" fill="{Y}"/>',
+             f'<circle cx="49" cy="12" r="6" fill="{R}"/>']
+    centres = [(15, 43), (32, 33), (49, 39), (49, 12)]
+    return "".join(part(p, k, 4, t, *centres[k]) for k, p in enumerate(parts))
+
+MARKS = {"tendworks": tendworks, "digest": digest, "jobs": jobs, "briefing": briefing}
 svg = lambda body: f'<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 64 64"><rect width="64" height="64" fill="#FFFFFF"/>{body}</svg>'
 
 for name, fn in MARKS.items():
